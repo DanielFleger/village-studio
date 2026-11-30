@@ -2933,3 +2933,18 @@ Instanz 2, `Liga_Grumpy Neighbors`, Karteneditor und Gefecht (zwei Mensch-Plaetz
 - **gelesen:** Statuszeile `platz=` (PlayerData +116) = Wohnplaetze: 10 bei 0 Huetten (Burg), passt zu 13z.
 - **gemessen (Lauf 40b, 30.11.2026 19:24-19:26, Team-Liga, Bau-Zaehler Kern 184):** Muetter (UnitType 63 `UT_MOTHER`) und Kinder (64 `UT_CHILD`) halten sich an ihrer Huette auf und sperren angrenzende Bauflaechen dauerhaft: Apfelfarm (217,312) direkt unter der Huette (217,308) wurde 6077-mal abgelehnt (Takt 4097-10173), jedes Mal mit Mutter/Kind auf der Flaeche, in 96 Faellen zusaetzlich ein Apfelbauer. Die Feld-Pruefung sperrt jede Einheit ausser Huhn (0x004F9A60).
 - **abgelesen (30.11.2026):** Holzfaellerhuette, Ochsenjoch, Steinbruch, Tunnel, die vier Farmen, Eisenmine, Pechgrube und Steinhalde ueberspringen in checkBuildingCanBePlacedHere (0x005037B0) "Feind zu nah" (0x11), "Wegweiser" (0x15), den Burgbereich (0x12, nur Mehrspieler) und findSomeSuitableLocationUnk - darum gefuehlt ueberall baubar. Befehl 28 prueft Rohstoffe nur im Mehrspieler.
+
+### 13af. Apfelbauer Schritt fuer Schritt: Baumwahl, Plaetze, Wege, Untaetig (30.11.2026, SAI)
+
+Team-Liga, Karte `SAI Gruen 10 Farmen`, Burgenbau, Kern 187-190 (Schritt- und Zustandszeilen je Apfelbauer). Belege: `Selfaware-AI`,
+`data/research/stufe1_messung_20261129/takt_bauer/lauf10q`, `lauf40o`, `lauf40r` und `schraeg_probe/`; Nachbau `crates/samurai-kern/src/bauer_sim.rs`.
+
+- **gemessen:** Das Spiel wiederholt sich Takt fuer Takt: derselbe Plan gab 1318 in 40m/40n/40o/40p/40q/40r (alle Bau- und Liefertakte gleich), der Plan von lauf_r2 402 wie am 29.11.
+- **abgelesen + gemessen:** Apfelbaum: Stufe 0 beim Pflanzen, Zaehler = rng1 & 31 (`placeAppleTree` 0x004F3560), je Takt +1, Stufenwechsel nach `TreeStageLevels[15]`. 80 von 80 Baeumen von lauf10q enden genau in der gelesenen Stufe (Alter = Takt - Bautakt - 1).
+- **abgelesen:** `selectClosestTree` 0x004F3610: reifer Apfelbaum (Zustand 2, Stufe 3) mit kleinstem Achsenabstand, bei Gleichstand die kleinste Baumnummer, nur unter 30. Ziel 2 Felder neben dem Baum je nach Pflueckzaehler. Pfluecken aendert den Baum nicht.
+- **gemessen:** Ein Bauer pflueckt meist viermal **denselben** Baum, von den Plaetzen (+2,+2), (0,+2), (+2,0), (0,-2) relativ zum Baum (83 von 134 Runden in lauf10q, 186 von 440 in lauf40o; der Rest wechselt den Baum nach derselben Regel). Der erste Platz liegt gemessen bei (+2,+2), der Code sagt x-2 - nicht verstanden.
+- **gemessen:** Pfluecken 75 Takte je Baum (Median 75,25 in lauf10q und lauf40o); Laufen 16 Takte je Feld; Apfelbauer erscheint am Lagerfeuer (176,356) 43 Takte nach dem Arbeitsbeginn.
+- **gemessen:** Gesperrt fuer Wege sind nur die Grundflaechen (LogicLayer 0x400): Bauernhaus 3x3 in der Ecke der Farm, Kornspeicher 4x4, Markt 5x5, Huette 4x4. Baeume sperren nicht. Kuerzester 8er-Weg um diese Flaechen trifft 439 Tragewege im Median auf 0 Takte (gerade Linie: im Mittel 13,7 daneben).
+- **gemessen + abgelesen:** Liegt der erste Pflueckplatz auf einem Gebaeude (78 von 111) oder dem Feld eines anderen Baums (31 von 111), kann das Spiel kein Ziel setzen: der Bauer ist **untaetig (Zustand 1) fuer genau 395 Takte** (107 von 107 Faellen) und entscheidet neu. Ging er los, war der Platz in 548 von 552 Faellen frei. Benachbarte Farmen setzen Baeume genau 2 Felder versetzt.
+- **abgelesen:** Pausen (`ConsiderHavingABreakNow` 0x00530C40, `SetRestingForUnit` 0x00549B30) nur bei Produktivitaet unter 100 und nur zu Gebaeuden mit positivem Angstfaktor - ohne solche gibt es keine Pause.
+- **gemessen:** Nachbau mit diesen Regeln (bauer_sim) gegen 10 Laeufe: hoechstens 1,9 % daneben (40o 1316 statt 1318); als Vorhersage nur aus dem Plan hoechstens 1,4 % (vorher 6-8 %).
