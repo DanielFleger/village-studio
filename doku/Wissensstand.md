@@ -2922,3 +2922,12 @@ Instanz 2, `Liga_Grumpy Neighbors`, Karteneditor und Gefecht (zwei Mensch-Plaetz
 - **abgelesen + gemessen:** Das Bau-Menue fragt `isMapperAvailable` 0x004BB010; ausserhalb des Editors liest es die Gebaeudeliste der Karte (`buildingAvailabilityRelatedFlags`, 0x01653858 + 0x228, gefuellt von `commitBuildingAvailability`), Siege That hat keine eigene Sperre. Im laufenden Siege That alle 78 bekannten Gebaeudearten freigegeben.
 - **abgelesen + gemessen:** Mange und Balliste setzt Befehl 42 `ClickPlaceSiegeTent` [x*8+4, y*8+4, Hoehe, Einheitenart 0x29 / 0x3D], nur auf `BT_TOWER4`/`BT_TOWER5`. Mit `baue` (Befehl 28) auf 5 Turmfeldern nie gesetzt. Befehl 42 mit [1780, 1700, 8, 0x29] auf Turm Nr. 12 (BT_TOWER4): eine Mange, Gold-Budget 1500 -> 1420 = Tabellenpreis 80 (Eintrag 86).
 - **offen:** Mauer mit 4 Feldern bei Budget 0 setzte kein Feld, Budget trotzdem 0 -> -1; ob der Feuerkorb (Befehl 69) steht, nicht gelesen; der Warenzaehler der SamurAI sieht das Siege-That-Budget nicht.
+
+### 13ae. Baukosten-Tabelle, Preisliste und Zuzugs-Uhr im Speicher (30.11.2026, SAI)
+
+*Quelle: Selfaware-AI #367, Team-Liga-Instanz, gelesen per `peek` im laufenden Spiel 30.11.2026 18:2x. Gebraucht vom Takt-Bauer im Kern (Fassung 182, `crates/samurai-kern/src/bauen.rs`).*
+
+- **gelesen:** `buildingCosts[110]` (BuildingCostStruct, 20 Byte: Holz +0, Stein +4, Eisen +8, Pech +12, Gold +16) liegt bei `DAT_BuildingsState` 0x00F98520 + 0x18C7D4 = 0x011249F4, Index = BuildingType. Werte: Huette (1) 5 Holz, Kornspeicher (19) 5 Holz, Markt (26) 0, Apfelfarm (32) 3 Holz + 15 Gold - gleich den am 29.11. gemessenen Kosten (13ac).
+- **gelesen:** `buyAndSalesPriceArray` 0x0117CFD4 = je Ware ein Paar (Kaufpreis, Verkaufspreis) als i32, je 5 Stueck: Holz (2) 15/5, Hopfen (3) 180/90, Stein (4) 50/25, Eisen (6) 270/135, Pech (7) 200/75, Weizen (9) 115/50, Brot (10) 40/20, Kaese (11) 55/30, Fleisch (12) 40/5, Apfel (13) 40/15, Bier (14) 240/120, Mehl (16) 145/75.
+- **abgelesen:** Die Zuzugs-Uhr (13z) ist `campgroundVclock`, Gebaeude-Feld +72 (`struktur_Building.txt`) des eigenen Lagerplatzes (BuildingType 55 `BT_CAMPGROUND`); im Datensatz-Raster von logik.lua/Kern also +0x5C.
+- **gelesen:** Statuszeile `platz=` (PlayerData +116) = Wohnplaetze: 10 bei 0 Huetten (Burg), passt zu 13z.
