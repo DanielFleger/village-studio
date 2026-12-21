@@ -7,7 +7,9 @@
   {"nummer": 1, "name": "steam", "ordner": "Stronghold Crusader Extreme", "mod": "Ascension-Multiplayer",
    "rolle": "Steams eigener Ordner, bleibt unveraendert; Werkzeuge treffen ihn nur mit ausdruecklicher Angabe (B-197)"},
   {"nummer": 2, "name": "team-liga", "ordner": "Stronghold Crusader Extreme Team-Liga", "mod": "Mod-KI-Team-Liga",
-   "rolle": "SamurAI spielen und testen (Kreativmodus); bis 15.11.2026 'Instanz2'"}
+   "rolle": "SamurAI spielen und testen (Kreativmodus); bis 15.11.2026 'Instanz2'"},
+  {"nummer": 6, "name": "vanilla", "ordner": "Stronghold Crusader Vanilla", "mod": "keine (nur villagestudio)",
+   "rolle": "Grundspiel zum Testen der neuen SamurAI (Daniel 21.12.2026: 'ja so machen'): saubere SHC 1.41 HD aus C:/Games/Stronghold/Stronghold Crusader V1.41 HD Clean.zip (Code-Teil gleich der Lexikon-exe 3bb0a8c1), dazu UCP3 mit nur villagestudio, aivloader und files"}
  ],
  "archiv": [
   {"nummer": 3, "ordner": "D:\\SHC-Archiv\\2026-11-15\\Stronghold Crusader Extreme Instanz3", "seit": "2026-11-15", "war": "Liga, Testserien"},
